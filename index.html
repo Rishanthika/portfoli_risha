@@ -13,7 +13,7 @@
   --border:rgba(10,10,10,0.12);--card-bg:rgba(255,255,255,0.7);
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;}
 body{font-family:'Syne',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;cursor:none;}
 
 /* Cursor */
@@ -54,7 +54,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 .scroll-ind::after{content:'';width:1px;height:36px;background:var(--muted);}
 
 /* Sections */
-section{padding:5.5rem 3.5rem;position:relative;}
+section{padding:5.5rem 3.5rem;position:relative;min-height:100vh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;}
 .section-label{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem;display:flex;align-items:center;gap:.8rem;}
 .section-label::before{content:'';display:block;width:28px;height:1px;background:var(--accent);}
 .section-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:2.8rem;}
@@ -120,6 +120,21 @@ section{padding:5.5rem 3.5rem;position:relative;}
 .r-stat{border-left:2px solid rgba(255,255,255,.28);padding-left:1.4rem;}
 .r-stat-num{font-size:2.8rem;font-weight:800;letter-spacing:-.05em;line-height:1;}
 .r-stat-label{font-size:.68rem;opacity:.72;margin-top:.28rem;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;}
+
+/* Experience */
+.experience-section{background:var(--cream);}
+.exp-card{background:var(--card-bg);border:1px solid var(--border);padding:2.2rem 2.4rem;backdrop-filter:blur(8px);transition:border-color .2s,transform .2s;}
+.exp-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.exp-role{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.3rem;}
+.exp-company{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;}
+.exp-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;}
+.exp-duration{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
+.exp-link{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.05em;text-decoration:none;border:1px solid var(--border);padding:.28rem .65rem;color:var(--muted);transition:all .2s;cursor:none;}
+.exp-link:hover{border-color:var(--accent);color:var(--accent);}
+.exp-points{display:flex;flex-direction:column;gap:.65rem;margin-top:.4rem;}
+.exp-point{font-size:.85rem;color:var(--muted);line-height:1.6;display:flex;align-items:flex-start;gap:.65rem;}
+.exp-point::before{content:'→';color:var(--accent);flex-shrink:0;font-family:'DM Mono',monospace;font-size:.75rem;margin-top:.1rem;}
 
 /* Projects */
 .projects-grid{display:flex;flex-direction:column;border:1px solid var(--border);overflow:hidden;}
@@ -218,6 +233,7 @@ hr.rule{border:none;border-top:1px solid var(--border);}
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#engineering">Engineering</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -230,6 +246,7 @@ hr.rule{border:none;border-top:1px solid var(--border);}
   <a href="#about" onclick="closeMob()">About</a>
   <a href="#skills" onclick="closeMob()">Skills</a>
   <a href="#engineering" onclick="closeMob()">Engineering</a>
+  <a href="#experience" onclick="closeMob()">Experience</a>
   <a href="#projects" onclick="closeMob()">Projects</a>
   <a href="#certifications" onclick="closeMob()">Certifications</a>
   <a href="#contact" onclick="closeMob()">Contact</a>
@@ -329,80 +346,79 @@ hr.rule{border:none;border-top:1px solid var(--border);}
   <div class="skills-grid">
     <div class="skill-block reveal">
       <div class="skill-icon">&#9650;</div>
-      <div class="skill-cat">Core Programming</div>
+      <div class="skill-cat">Programming &amp; Databases</div>
       <div class="skill-tags">
-        <span class="skill-tag">Python (Expert)</span>
+        <span class="skill-tag">Python</span>
         <span class="skill-tag">C++</span>
         <span class="skill-tag">Java</span>
+        <span class="skill-tag">R</span>
         <span class="skill-tag">SQL</span>
         <span class="skill-tag">ReactJS</span>
-        <span class="skill-tag">Rust</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Pinecone</span>
       </div>
     </div>
     <div class="skill-block reveal d1">
       <div class="skill-icon">&#9670;</div>
-      <div class="skill-cat">Machine Learning</div>
+      <div class="skill-cat">Machine &amp; Deep Learning</div>
       <div class="skill-tags">
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">TensorFlow</span>
         <span class="skill-tag">Scikit-learn</span>
-        <span class="skill-tag">Feature Engineering</span>
+        <span class="skill-tag">TensorRT</span>
+        <span class="skill-tag">YOLOv10</span>
+        <span class="skill-tag">RL</span>
         <span class="skill-tag">XAI</span>
-        <span class="skill-tag">Reinforcement Learning</span>
-        <span class="skill-tag">Bias Detection &amp; Mitigation</span>
+        <span class="skill-tag">Feature Engineering</span>
         <span class="skill-tag">Model Optimization</span>
       </div>
     </div>
     <div class="skill-block reveal d2">
-      <div class="skill-icon">&#9632;</div>
-      <div class="skill-cat">Deep Learning</div>
-      <div class="skill-tags">
-        <span class="skill-tag">PyTorch</span>
-        <span class="skill-tag">TensorFlow</span>
-        <span class="skill-tag">Transformers</span>
-        <span class="skill-tag">Diffusion Models</span>
-        <span class="skill-tag">ONNX</span>
-        <span class="skill-tag">TensorRT</span>
-        <span class="skill-tag">Quantization INT8/FP16</span>
-        <span class="skill-tag">Model Distillation</span>
-      </div>
-    </div>
-    <div class="skill-block reveal">
-      <div class="skill-icon">&#9711;</div>
-      <div class="skill-cat">Computer Vision</div>
-      <div class="skill-tags">
-        <span class="skill-tag">OpenCV</span>
-        <span class="skill-tag">YOLOv10/v11</span>
-        <span class="skill-tag">Visual SLAM</span>
-        <span class="skill-tag">3D Reconstruction</span>
-        <span class="skill-tag">Multispectral Imaging</span>
-        <span class="skill-tag">Spatio-Temporal Action Recognition</span>
-      </div>
-    </div>
-    <div class="skill-block reveal d1">
       <div class="skill-icon">&#10022;</div>
       <div class="skill-cat">NLP &amp; Generative AI</div>
       <div class="skill-tags">
-        <span class="skill-tag">LLMs (Llama 3+, Gemini)</span>
+        <span class="skill-tag">LLMs</span>
         <span class="skill-tag">RAG</span>
-        <span class="skill-tag">LangChain</span>
-        <span class="skill-tag">LangGraph</span>
         <span class="skill-tag">Agentic Workflows</span>
-        <span class="skill-tag">AutoGPT</span>
         <span class="skill-tag">Prompt Engineering</span>
         <span class="skill-tag">Semantic Search</span>
+        <span class="skill-tag">Diffusion Models</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-icon">&#9651;</div>
+      <div class="skill-cat">MLOps &amp; Cloud Infrastructure</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS (SageMaker)</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">Model Monitoring (Drift/Bias)</span>
+      </div>
+    </div>
+    <div class="skill-block reveal d1">
+      <div class="skill-icon">&#9632;</div>
+      <div class="skill-cat">Growth Automation &amp; Systems</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Make.com / n8n</span>
+        <span class="skill-tag">Meta Facebook Lead Ads</span>
+        <span class="skill-tag">API Integration &amp; Webhooks</span>
+        <span class="skill-tag">CRM Integration</span>
+        <span class="skill-tag">Workflow Automation</span>
+        <span class="skill-tag">Growth Engineering</span>
       </div>
     </div>
     <div class="skill-block reveal d2">
-      <div class="skill-icon">&#9651;</div>
-      <div class="skill-cat">MLOps &amp; Cloud</div>
+      <div class="skill-icon">&#9711;</div>
+      <div class="skill-cat">WebDev &amp; Conversational AI</div>
       <div class="skill-tags">
-        <span class="skill-tag">AWS SageMaker</span>
-        <span class="skill-tag">Docker</span>
-        <span class="skill-tag">CI/CD</span>
-        <span class="skill-tag">Model Monitoring</span>
-        <span class="skill-tag">Drift &amp; Bias Detection</span>
-        <span class="skill-tag">NVIDIA DeepStream</span>
-        <span class="skill-tag">Pinecone / Milvus</span>
-        <span class="skill-tag">MySQL / PostgreSQL / MongoDB</span>
+        <span class="skill-tag">WhatsApp Business API (WABA)</span>
+        <span class="skill-tag">Tidio Chatbot Development</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">UI Design</span>
+        <span class="skill-tag">Landing Page Optimization</span>
+        <span class="skill-tag">Helpdesk Operations</span>
       </div>
     </div>
   </div>
@@ -509,6 +525,33 @@ hr.rule{border:none;border-top:1px solid var(--border);}
     </div>
   </div>
 </div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience-section">
+  <div class="section-label reveal">Experience</div>
+  <h2 class="section-title reveal">Where I&rsquo;ve Worked</h2>
+  <div class="exp-card reveal">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">Growth Automation Engineer Intern</div>
+        <div class="exp-company">Stuva Ventures &middot; EdTech Vertical: FutureGrad</div>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-duration">June 2026 &ndash; November 2026</div>
+        <a href="https://gofuturegrad.com" target="_blank" rel="noopener" class="exp-link">gofuturegrad.com &#8599;</a>
+      </div>
+    </div>
+    <div class="exp-points">
+      <div class="exp-point">Spearheaded web operations, custom automated pipelines, and system workflows for the flagship FutureGrad platform.</div>
+      <div class="exp-point">Architected robust API data integrations using Make.com, mapping Meta/Facebook Lead Ads via webhooks directly into SmartTask CRMs with dynamic chronological deadlines.</div>
+      <div class="exp-point">Engineered and deployed multi-step automated chatbot flows via Tidio with tailored behavioural triggers and delays to re-engage dormant leads.</div>
+      <div class="exp-point">Configured and managed WhatsApp Business API (WABA) integrations, navigating Meta Business Suite permissions, partner access configurations (D7 Networks), and template messaging.</div>
+      <div class="exp-point">Resolved frontend layout inconsistencies in React using utility CSS to ensure pixel-perfect responsive designs across the FutureGrad ecosystem.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
 
 <!-- PROJECTS -->
 <section id="projects">
@@ -628,6 +671,22 @@ hr.rule{border:none;border-top:1px solid var(--border);}
       </div>
     </a>
 
+    <a class="project-row reveal" href="https://github.com/Rishanthika/guardrail-proxy" target="_blank" rel="noopener">
+      <div class="proj-num">08</div>
+      <div class="proj-main">
+        <div class="proj-title">Guardrail Proxy</div>
+        <div class="proj-badges">
+          <span class="proj-tag tag-system">Security</span>
+          <span class="proj-tag tag-ai">AI Guardrails</span>
+        </div>
+        <div class="proj-desc">Lightweight proxy layer that sits between applications and LLM APIs, intercepting and validating prompts and responses against configurable safety and policy rules. Applies pattern-based filtering, PII redaction, and rate limiting before requests reach the model and before responses reach the user. Built for drop-in guardrails on existing LLM integrations without changing application code.</div>
+      </div>
+      <div class="proj-right-col">
+        <div class="proj-metric">&lt; X ms added latency<br>X security checks/req<br>Edit metrics &mdash;</div>
+        <div class="proj-arrow">&rarr;</div>
+      </div>
+    </a>
+
   </div>
 </section>
 
@@ -678,34 +737,6 @@ hr.rule{border:none;border-top:1px solid var(--border);}
       </div>
     </div>
 
-    <div class="cert-card reveal d2">
-      <div class="cert-issuer">Forage &middot; Tata Group</div>
-      <div class="cert-name">GenAI Powered Data Analytics Job Simulation</div>
-      <div class="cert-detail">Applied generative AI to real analytics workflows, built dashboards, and synthesised insights for business decisions using LLM-powered tooling.</div>
-      <div class="cert-skills">
-        <span class="cert-skill">GenAI</span><span class="cert-skill">Business Analytics</span>
-        <span class="cert-skill">Dashboarding</span><span class="cert-skill">Data Storytelling</span>
-      </div>
-      <div class="cert-footer">
-        <div class="cert-date">Apr 2026</div>
-        <div class="cert-badge">Job Simulation</div>
-      </div>
-    </div>
-
-    <div class="cert-card reveal">
-      <div class="cert-issuer">Forage &middot; Commonwealth Bank</div>
-      <div class="cert-name">Tech Explorer Job Simulation</div>
-      <div class="cert-detail">Cybersecurity threat analysis, data science workflows, software engineering practices, and agile product delivery in a financial services context.</div>
-      <div class="cert-skills">
-        <span class="cert-skill">Cybersecurity</span><span class="cert-skill">Data Science</span>
-        <span class="cert-skill">Agile</span><span class="cert-skill">FinTech</span>
-      </div>
-      <div class="cert-footer">
-        <div class="cert-date">Apr 2026</div>
-        <div class="cert-badge">Job Simulation</div>
-      </div>
-    </div>
-
     <div class="cert-card reveal d1">
       <div class="cert-issuer">OneRoadmap</div>
       <div class="cert-name">React.JS Developer &amp; Data Analyst Big 4 Ready</div>
@@ -746,6 +777,34 @@ hr.rule{border:none;border-top:1px solid var(--border);}
       <div class="cert-footer">
         <div class="cert-date">Feb 2024</div>
         <div class="cert-badge">Hardware Certified</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal d2">
+      <div class="cert-issuer">Forage &middot; Tata Group</div>
+      <div class="cert-name">GenAI Powered Data Analytics Job Simulation</div>
+      <div class="cert-detail">Applied generative AI to real analytics workflows, built dashboards, and synthesised insights for business decisions using LLM-powered tooling.</div>
+      <div class="cert-skills">
+        <span class="cert-skill">GenAI</span><span class="cert-skill">Business Analytics</span>
+        <span class="cert-skill">Dashboarding</span><span class="cert-skill">Data Storytelling</span>
+      </div>
+      <div class="cert-footer">
+        <div class="cert-date">Apr 2026</div>
+        <div class="cert-badge">Job Simulation</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-issuer">Forage &middot; Commonwealth Bank</div>
+      <div class="cert-name">Tech Explorer Job Simulation</div>
+      <div class="cert-detail">Cybersecurity threat analysis, data science workflows, software engineering practices, and agile product delivery in a financial services context.</div>
+      <div class="cert-skills">
+        <span class="cert-skill">Cybersecurity</span><span class="cert-skill">Data Science</span>
+        <span class="cert-skill">Agile</span><span class="cert-skill">FinTech</span>
+      </div>
+      <div class="cert-footer">
+        <div class="cert-date">Apr 2026</div>
+        <div class="cert-badge">Job Simulation</div>
       </div>
     </div>
 
